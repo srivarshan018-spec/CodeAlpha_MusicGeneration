@@ -1,34 +1,229 @@
-# Music Generation with AI (LSTM)
+# 🎵 Melody AI 1.0
 
-An LSTM that learns melody patterns from MIDI music and composes new melodies.
+### Intelligent AI Music Generation Studio
 
-## Setup
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep_Learning-orange?logo=pytorch)
+![AI](https://img.shields.io/badge/AI-LSTM-purple)
+![GUI](https://img.shields.io/badge/GUI-CustomTkinter-green)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue?logo=windows)
+![Internship](https://img.shields.io/badge/Internship-CodeAlpha-red)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-    python -m venv .venv
-    source .venv/bin/activate      # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
+## 📖 About the Project
 
-## Run
+Melody AI 1.0 is an intelligent music generation
+application developed as part of the CodeAlpha
+Artificial Intelligence Internship.
 
-    python preprocess.py                  # Bach pieces bundled with music21
-    python train.py                      # 40 epochs; a GPU is faster
-    python generate.py --length 200
+The system uses a Long Short-Term Memory (LSTM)
+neural network to learn musical patterns from
+classical music data and generate new musical
+sequences.
 
-The result is saved to `output/generated.mid` and `output/generated.wav`.
+The application provides a modern graphical
+interface that allows users to generate, play,
+customize and export AI-generated music.
 
-## Use your own data (jazz, classical, etc.)
+## ✨ Key Features
 
-    python preprocess.py --data path/to/midi_folder
-    python train.py
+- 🎵 AI-powered music generation
+- 🧠 LSTM deep learning model
+- 🎹 Classical music dataset preprocessing
+- 🎚️ Adjustable music length
+- 💡 Adjustable AI creativity
+- ⏱️ Custom music speed (BPM)
+- ▶️ Built-in audio playback
+- ⏹️ Music stop control
+- 💾 MIDI and WAV file export
+- 📂 Quick access to output folder
+- 🌙 Modern dark-themed interface
+- 🔒 Offline music generation after training
 
-## How it works
+## 📸 Application Screenshots
 
-1. **Data**: MIDI files, or the Bach corpus in `music21`.
-2. **Preprocessing**: the top part of each piece is transposed to C major / A minor and becomes a sequence of `pitch|duration` tokens.
-3. **Model**: embedding, 2-layer LSTM, linear layer predicting the next token.
-4. **Training**: cross-entropy loss; the checkpoint with the best validation loss is kept.
-5. **Generation**: top-k temperature sampling, then export to MIDI and WAV.
+### 1. Home Interface
 
-Lower `--temperature` gives safer, more repetitive music; higher gives more surprising music.
+![Home Interface](interface.webp)
 
-An example result is in `sample/generated.mid`.
+### 2. Successful Music Generation
+
+![Music Generation](generation.webp)
+
+### 3. AI Music Playback
+
+![Music Playback](playback.webp)
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Programming language |
+| PyTorch | Deep learning framework |
+| LSTM | Musical sequence learning |
+| Music21 | Music data preprocessing |
+| NumPy | Numerical operations |
+| CustomTkinter | Graphical user interface |
+| WinSound | WAV audio playback |
+| MIDI | Musical sequence export |
+
+## 🧠 System Architecture
+
+```text
+Classical Music Dataset
+          ↓
+Data Preprocessing
+          ↓
+Musical Token Sequences
+          ↓
+LSTM Neural Network
+          ↓
+Model Training
+          ↓
+AI Music Generation
+          ↓
+MIDI and WAV Conversion
+          ↓
+GUI Playback and Export
+```
+
+## 📊 Model Training Results
+
+The LSTM model was successfully trained for
+5 epochs using CPU-based training.
+
+- Vocabulary size: 221
+- Sequence windows: 2383
+- Training device: CPU
+- Training epochs: 5
+
+| Epoch | Training Loss | Validation Loss |
+|-------|---------------|-----------------|
+| 1 | 3.858 | 3.295 |
+| 2 | 2.897 | 2.914 |
+| 3 | 2.477 | 2.691 |
+| 4 | 2.178 | 2.588 |
+| 5 | 1.932 | 2.570 |
+
+Both training and validation losses decreased
+during training, indicating that the model
+learned patterns from the musical dataset.
+
+## ⚙️ Music Configuration
+
+| Parameter | Range | Default |
+|-----------|-------|---------|
+| Music Length | 50–500 tokens | 100 |
+| Creativity | 0.2–2.0 | 0.9 |
+| Music Speed | 40–180 BPM | 90 BPM |
+
+## 🚀 Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/srivarshan018-spec/CodeAlpha_MusicGeneration.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd CodeAlpha_MusicGeneration
+```
+
+### Step 3: Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 4: Preprocess the Dataset
+
+```bash
+python preprocess.py
+```
+
+### Step 5: Train the AI Model
+
+```bash
+python train.py --epochs 5
+```
+
+### Step 6: Launch Melody AI
+
+```bash
+python app.py
+```
+
+## 🎼 Generate Music Without GUI
+
+```bash
+python generate.py --length 100
+```
+
+## 📂 Project Structure
+
+```text
+CodeAlpha_MusicGeneration/
+│
+├── app.py
+├── generate.py
+├── model.py
+├── preprocess.py
+├── train.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── interface.webp
+├── generation.webp
+├── playback.webp
+│
+├── generated.mid
+└── generated.wav
+```
+
+The checkpoints and output directories are
+created during training and generation.
+
+## 🎧 Sample AI-Generated Music
+
+- [Download MIDI Music](generated.mid)
+- [Download WAV Music](generated.wav)
+
+## 🔮 Future Enhancements
+
+- Multiple music genres
+- Instrument selection
+- Music waveform visualization
+- MP3 audio export
+- Real-time music generation
+- Advanced deep learning architectures
+- Cross-platform audio playback
+
+## 🎓 Internship Details
+
+| Details | Information |
+|---------|-------------|
+| Organization | CodeAlpha |
+| Domain | Artificial Intelligence |
+| Task | Task 3 |
+| Project | Music Generation with AI |
+| Status | Completed |
+
+## 👨‍💻 Developer
+
+**K V Srivarshan**
+
+Information Technology
+
+St. Joseph's College of Engineering, Chennai
+
+[GitHub Profile](https://github.com/srivarshan018-spec)
+
+---
+
+⭐ If you like this project, consider giving
+this repository a star!
+
+### Developed with Python and Artificial Intelligence
